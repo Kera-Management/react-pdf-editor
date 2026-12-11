@@ -161,7 +161,7 @@ export const MobileFriendlyView = forwardRef<
           <Stack gap="4" role="status" aria-live="polite" aria-busy="true">
             <HStack gap="2" color="fg.muted">
               <Spinner size="sm" />
-              <Text fontSize="14px">Preparing mobile friendly view</Text>
+              <Text textStyle="sm">Preparing mobile friendly view</Text>
             </HStack>
             <Skeleton h="6" w="60%" />
             <SkeletonText noOfLines={4} gap="3" />
@@ -193,7 +193,7 @@ export const MobileFriendlyView = forwardRef<
                     >
                       <Separator flex="1" />
                       <Text
-                        fontSize="xs"
+                        textStyle="xs"
                         color="fg.muted"
                         flexShrink={0}
                         whiteSpace="nowrap"

@@ -228,12 +228,10 @@ export const PageThumbnails: React.FC<PageThumbnailsProps> = ({
         p={2}
         w="full"
         cursor="pointer"
-        rounded="l3"
-        borderWidth="2px"
-        borderColor={isActive ? "fg" : "transparent"}
-        bg={isActive ? "bg.emphasized" : "transparent"}
-        transition="background 0.15s, border-color 0.15s"
-        _hover={isActive ? undefined : { bg: "bg.muted" }}
+        rounded="lg"
+        bg={isActive ? "bg.muted" : "transparent"}
+        transition="background 0.15s"
+        _hover={isActive ? undefined : { bg: "bg.subtle" }}
         focusRing="outside"
       >
         <button
@@ -258,7 +256,7 @@ export const PageThumbnails: React.FC<PageThumbnailsProps> = ({
             bg="white"
             borderWidth="1px"
             borderColor="border"
-            rounded="l2"
+            rounded="sm"
             overflow="hidden"
           >
             <canvas

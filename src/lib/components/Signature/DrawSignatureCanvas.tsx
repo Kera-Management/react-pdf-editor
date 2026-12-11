@@ -245,7 +245,7 @@ export const DrawSignatureCanvas: React.FC<DrawSignatureCanvasProps> = ({
         <Button
           type="button"
           size="xs"
-          variant="outline"
+          variant="subtle"
           onClick={handleUndo}
           disabled={!hasStrokes}
         >
@@ -257,7 +257,7 @@ export const DrawSignatureCanvas: React.FC<DrawSignatureCanvasProps> = ({
         <Button
           type="button"
           size="xs"
-          variant="outline"
+          variant="subtle"
           onClick={handleClear}
           disabled={!hasStrokes}
         >

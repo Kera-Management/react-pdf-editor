@@ -104,7 +104,7 @@ export const StatusStates: React.FC<StatusStatesProps> = ({
             <Button
               type="button"
               size="sm"
-              variant="outline"
+              variant="subtle"
               mt={2}
               onClick={onRetry}
             >

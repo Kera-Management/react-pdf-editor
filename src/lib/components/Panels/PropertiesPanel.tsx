@@ -230,7 +230,7 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
             justify="center"
             boxSize="7"
             bg="bg.muted"
-            rounded="l2"
+            rounded="sm"
             color="fg.muted"
             flexShrink={0}
             aria-hidden

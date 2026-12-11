@@ -35,9 +35,6 @@ export const MobileViewToggle: React.FC<MobileViewToggleProps> = ({
     borderBottomWidth="1px"
     borderColor="border"
     flexShrink={0}
-    // Above the canvas grid pseudo-element.
-    position="relative"
-    zIndex={1}
     data-part="mobile-view-toggle"
   >
     <SegmentGroup.Root

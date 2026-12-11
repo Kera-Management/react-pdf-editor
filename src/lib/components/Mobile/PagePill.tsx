@@ -59,7 +59,7 @@ export const PagePill: React.FC<PagePillProps> = ({
       <Button
         type="button"
         size="sm"
-        variant="outline"
+        variant="subtle"
         aria-label={`Go to page, current page ${activePage} of ${totalPages}`}
         onClick={onOpenPages}
       >

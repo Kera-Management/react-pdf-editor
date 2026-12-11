@@ -5792,12 +5792,9 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                 mt={3}
                 w="auto"
                 flexShrink={0}
-                // Above the canvas grid pseudo-element.
-                position="relative"
-                zIndex={1}
               >
                 <Alert.Indicator>
-                  <WarningIcon weight="bold" />
+                  <WarningIcon />
                 </Alert.Indicator>
                 <Alert.Content>
                   <Alert.Description>
@@ -6024,7 +6021,7 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                                     <span
                                       className={styles.signatureFieldPrompt}
                                     >
-                                      <SignatureIcon weight="bold" size={14} />
+                                      <SignatureIcon size={14} />
                                       Sign
                                     </span>
                                   )}

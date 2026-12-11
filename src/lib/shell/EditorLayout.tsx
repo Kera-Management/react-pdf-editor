@@ -175,16 +175,6 @@ export const EditorLayout: React.FC<EditorLayoutProps> = ({
           overflow="hidden"
           position="relative"
           bg="var(--pdfe-canvas-bg)"
-          _before={{
-            content: '""',
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(var(--pdfe-canvas-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pdfe-canvas-grid) 1px, transparent 1px)",
-            backgroundSize: "20px 20px",
-            pointerEvents: "none",
-            opacity: 0.5,
-          }}
         >
           {canvasBanner}
           {canvas}

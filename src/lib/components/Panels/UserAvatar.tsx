@@ -26,7 +26,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({ name, ...rest }) => (
   >
     {/* Chakra gives the fallback its own 9999px radius; inherit the root's. */}
     <Avatar.Fallback name={name} borderRadius="inherit">
-      {name ? undefined : <UserIcon weight="bold" />}
+      {name ? undefined : <UserIcon />}
     </Avatar.Fallback>
   </Avatar.Root>
 );

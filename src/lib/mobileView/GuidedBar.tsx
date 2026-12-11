@@ -77,7 +77,7 @@ export const GuidedBar: React.FC<GuidedBarProps> = ({
                 <CheckIcon weight="bold" />
               </Icon>
             ) : (
-              <Text fontSize="xs" fontWeight="semibold">
+              <Text textStyle="xs" fontWeight="semibold">
                 {total - remaining}
               </Text>
             )}
@@ -97,7 +97,7 @@ export const GuidedBar: React.FC<GuidedBarProps> = ({
       <HStack gap="2">
         <Button
           type="button"
-          variant="outline"
+          variant="subtle"
           size="md"
           onClick={onPrevious}
           disabled={previousDisabled}
@@ -108,7 +108,7 @@ export const GuidedBar: React.FC<GuidedBarProps> = ({
           Previous
         </Button>
         {!done && (
-          <Button type="button" variant="outline" size="md" onClick={onNext}>
+          <Button type="button" variant="subtle" size="md" onClick={onNext}>
             Next
             <Icon boxSize="4">
               <CaretRightIcon weight="bold" />

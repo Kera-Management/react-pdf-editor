@@ -22,10 +22,9 @@
 .pdfe-portal-root {
   /* Canvas and document ------------------------------------------------- */
   --pdfe-canvas-bg: var(--chakra-colors-bg-muted);
-  --pdfe-canvas-grid: color-mix(in srgb, var(--chakra-colors-fg) 4%, transparent);
   --pdfe-page-bg: #fff; /* PDF pages are always white, in both modes */
   --pdfe-page-shadow: var(--chakra-shadows-sm);
-  --pdfe-page-radius: 2px;
+  --pdfe-page-radius: var(--chakra-radii-xs);
   --pdfe-page-gap: 24px;
 
   /* Overlay inputs sit on the white page: pin dark text in both modes. */

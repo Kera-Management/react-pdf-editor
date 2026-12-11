@@ -284,7 +284,6 @@ export const ProgressPanel: React.FC<ProgressPanelProps> = ({
         type="button"
         size="sm"
         variant={isActive ? "subtle" : "ghost"}
-        colorPalette="gray"
         justifyContent="flex-start"
         w="full"
         fontWeight="normal"
@@ -310,7 +309,7 @@ export const ProgressPanel: React.FC<ProgressPanelProps> = ({
       <Stack key={fieldName} gap={0}>
         {button}
         <Text
-          fontSize="xs"
+          textStyle="xs"
           color="fg.muted"
           ps={8}
           pe={2}
@@ -406,7 +405,7 @@ export const ProgressPanel: React.FC<ProgressPanelProps> = ({
       {unrenderedAssignedFields.length > 0 && (
         <Alert.Root status="warning" size="sm">
           <Alert.Indicator>
-            <WarningIcon weight="bold" />
+            <WarningIcon />
           </Alert.Indicator>
           <Alert.Content>
             <Alert.Title>

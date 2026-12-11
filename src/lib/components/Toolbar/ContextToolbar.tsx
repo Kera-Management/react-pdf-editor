@@ -340,7 +340,7 @@ export const ContextToolbar: React.FC<ContextToolbarProps> = ({
           {showRequired && (
             <Action
               label="Required"
-              icon={<AsteriskIcon weight="bold" />}
+              icon={<AsteriskIcon />}
               compact={compact}
               pressed={isRequired}
               onClick={handleRequired}

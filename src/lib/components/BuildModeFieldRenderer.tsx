@@ -523,7 +523,7 @@ export const BuildModeFieldRenderer: React.FC<BuildModeFieldRendererProps> = ({
         return (
           <div className={styles.signaturePlaceholder}>
             <span style={{ fontSize: scaledFontSize }}>
-              <SignatureIcon weight="bold" size="1.2em" aria-hidden="true" />
+              <SignatureIcon size="1.2em" aria-hidden="true" />
               Signature
             </span>
           </div>

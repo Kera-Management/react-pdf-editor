@@ -119,7 +119,7 @@ export const FieldSettingsPopover: React.FC<FieldSettingsPopoverProps> = ({
       <Popover.Positioner>
         <Popover.Content
           w="300px"
-          rounded="l3"
+          rounded="lg"
           bg="bg.panel"
           borderWidth="0.5px"
           borderColor="border"
@@ -135,7 +135,7 @@ export const FieldSettingsPopover: React.FC<FieldSettingsPopoverProps> = ({
                   justifyContent="center"
                   boxSize="7"
                   flexShrink={0}
-                  rounded="l2"
+                  rounded="sm"
                   bg="bg.muted"
                   color="fg.muted"
                   aria-hidden="true"
@@ -222,7 +222,7 @@ export const FieldSettingsPopover: React.FC<FieldSettingsPopoverProps> = ({
                     <Button
                       type="button"
                       size="sm"
-                      variant="outline"
+                      variant="subtle"
                       w="full"
                       onClick={onEditOptions}
                     >
@@ -233,7 +233,7 @@ export const FieldSettingsPopover: React.FC<FieldSettingsPopoverProps> = ({
                     {isFieldMissingOptions(field) && (
                       <HStack gap={1.5} color="fg.error" align="flex-start">
                         <Icon boxSize="4" mt="0.5" flexShrink={0}>
-                          <WarningCircleIcon weight="bold" />
+                          <WarningCircleIcon />
                         </Icon>
                         <Text data-testid="no-options-warning">
                           No options. Add at least one option so signers can

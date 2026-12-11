@@ -132,7 +132,7 @@ export const ConfirmDialogs: React.FC<ConfirmDialogsProps> = ({
           <Button
             ref={cancelRef}
             type="button"
-            variant="outline"
+            variant="subtle"
             onClick={unsaved.onKeepEditing}
             disabled={unsaved.isSaving}
           >
@@ -140,7 +140,7 @@ export const ConfirmDialogs: React.FC<ConfirmDialogsProps> = ({
           </Button>
           <Button
             type="button"
-            variant="outline"
+            variant="subtle"
             colorPalette="red"
             onClick={unsaved.onDiscard}
             disabled={unsaved.isSaving}
@@ -175,7 +175,7 @@ export const ConfirmDialogs: React.FC<ConfirmDialogsProps> = ({
           <Button
             ref={cancelRef}
             type="button"
-            variant="outline"
+            variant="subtle"
             onClick={prepare.onStay}
             disabled={prepare.isSaving}
           >
@@ -183,7 +183,7 @@ export const ConfirmDialogs: React.FC<ConfirmDialogsProps> = ({
           </Button>
           <Button
             type="button"
-            variant="outline"
+            variant="subtle"
             onClick={prepare.onContinueWithoutSaving}
             disabled={prepare.isSaving}
           >
@@ -213,7 +213,7 @@ export const ConfirmDialogs: React.FC<ConfirmDialogsProps> = ({
           <Button
             ref={cancelRef}
             type="button"
-            variant="outline"
+            variant="subtle"
             onClick={decline.onCancel}
             disabled={decline.isDeclining}
           >
@@ -248,7 +248,7 @@ export const ConfirmDialogs: React.FC<ConfirmDialogsProps> = ({
           <Button
             ref={cancelRef}
             type="button"
-            variant="outline"
+            variant="subtle"
             onClick={incomplete.onKeepSigning}
             disabled={incomplete.isSaving}
           >

@@ -47,7 +47,7 @@ export const NO_OPTIONS_DESCRIPTION =
 export const NoOptionsAlert: React.FC = () => (
   <Alert.Root status="warning" size="sm" role="alert">
     <Alert.Indicator>
-      <WarningIcon weight="bold" />
+      <WarningIcon />
     </Alert.Indicator>
     <Alert.Content>
       <Alert.Title>{NO_OPTIONS_TITLE}</Alert.Title>
@@ -142,7 +142,7 @@ export const OptionsEditor: React.FC<OptionsEditorProps> = ({
         <Button
           type="button"
           size="sm"
-          variant="outline"
+          variant="subtle"
           onClick={handleAdd}
           disabled={!newOption.trim()}
           aria-label="Add option"

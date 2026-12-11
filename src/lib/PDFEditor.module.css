@@ -43,7 +43,7 @@
 
 .documentContainer::-webkit-scrollbar-thumb {
   background: var(--chakra-colors-border-emphasized);
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
   border: 3px solid var(--pdfe-canvas-bg);
 }
 
@@ -108,7 +108,7 @@
 
 /* Page number caption, below each page. */
 .pageNumber {
-  font-size: 12px;
+  font-size: var(--chakra-font-sizes-xs);
   line-height: 16px;
   color: var(--pdfe-page-number);
   font-variant-numeric: tabular-nums;
@@ -127,9 +127,9 @@
   position: absolute;
   background: var(--pdfe-field-bg);
   border: 1px solid var(--pdfe-field-border);
-  border-radius: 2px;
+  border-radius: var(--chakra-radii-xs);
   padding: 2px 4px;
-  font-size: 12px;
+  font-size: var(--chakra-font-sizes-xs);
   font-family: inherit;
   color: var(--pdfe-field-fg);
   transition:
@@ -241,10 +241,10 @@
 .gatedChip {
   max-width: 100%;
   padding: 0 6px;
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
   background: var(--pdfe-gated-chip-bg);
   color: var(--pdfe-gated-chip-fg);
-  font-size: 11px;
+  font-size: var(--chakra-font-sizes-xs);
   line-height: 16px;
   font-weight: 500;
   white-space: nowrap;
@@ -277,10 +277,10 @@
 .fieldNoteText {
   max-width: 100%;
   padding: 0 6px;
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
   background: var(--pdfe-gated-chip-bg);
   color: var(--pdfe-gated-chip-fg);
-  font-size: 11px;
+  font-size: var(--chakra-font-sizes-xs);
   line-height: 16px;
   font-weight: 500;
   white-space: nowrap;
@@ -299,7 +299,7 @@
   justify-content: center;
   background: var(--pdfe-field-bg);
   border: 1px dashed var(--pdfe-signature-prompt-border);
-  border-radius: 2px;
+  border-radius: var(--chakra-radii-xs);
   padding: 2px 4px;
   cursor: pointer;
   transition:
@@ -335,7 +335,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: var(--chakra-font-sizes-xs);
   font-weight: 500;
   color: var(--pdfe-signature-prompt-fg);
   white-space: nowrap;
@@ -373,7 +373,7 @@
   .pdfInput,
   .pdfSelect {
     min-height: 32px;
-    font-size: 14px;
+    font-size: var(--chakra-font-sizes-sm);
   }
 
   .pdfInput[type="checkbox"] {

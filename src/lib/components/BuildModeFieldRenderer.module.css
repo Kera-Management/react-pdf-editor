@@ -9,7 +9,7 @@
   position: absolute;
   box-sizing: border-box;
   outline: none;
-  border-radius: 4px;
+  border-radius: var(--chakra-radii-sm);
   transition: 
     box-shadow 100ms cubic-bezier(0, 0, 0.2, 1),
     transform 100ms cubic-bezier(0, 0, 0.2, 1);
@@ -55,10 +55,10 @@
   left: 0;
   transform: translateY(calc(-100% - 3px));
   padding: 0 6px;
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
   background: var(--pdfe-invalid-chip-bg);
   color: var(--pdfe-invalid-chip-fg);
-  font-size: 11px;
+  font-size: var(--chakra-font-sizes-xs);
   line-height: 16px;
   font-weight: 500;
   white-space: nowrap;
@@ -78,7 +78,7 @@
   pointer-events: none;
   background: var(--pdfe-field-bg);
   border: 2px solid var(--pdfe-field-border);
-  border-radius: 4px;
+  border-radius: var(--chakra-radii-sm);
   transition:
     background 100ms,
     border-color 100ms;
@@ -97,7 +97,7 @@
   padding: 4px 8px;
   background: transparent;
   border: none;
-  font-size: 12px;
+  font-size: var(--chakra-font-sizes-xs);
   color: var(--pdfe-field-fg);
   pointer-events: none;
   resize: none;
@@ -123,12 +123,12 @@
   height: 18px;
   background: var(--pdfe-page-bg);
   border: 2px solid var(--pdfe-field-border-selected);
-  border-radius: 4px;
+  border-radius: var(--chakra-radii-sm);
   cursor: inherit;
 }
 
 .fieldPreview input[type="radio"] {
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
 }
 
 .radioLabel {
@@ -146,7 +146,7 @@
   pointer-events: none;
   background: var(--pdfe-field-bg);
   border: 2px dashed var(--pdfe-field-border);
-  border-radius: 4px;
+  border-radius: var(--chakra-radii-sm);
   color: var(--pdfe-signature-prompt-fg);
 }
 
@@ -190,7 +190,7 @@
      fields too small for even one label already collapse to a count. */
   white-space: nowrap;
   padding: 1px 6px;
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
   /* Assigned fields set --pdfe-field-chip-bg to the recipient's -700 ink
      step so the small white text clears 4.5:1. */
   background: var(--pdfe-field-chip-bg, var(--pdfe-field-border-selected));
@@ -210,7 +210,7 @@
   left: -4px;
   width: 8px;
   height: 8px;
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
   background: var(--pdfe-required);
   border: 2px solid var(--pdfe-page-bg);
   pointer-events: none;
@@ -229,7 +229,7 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  border-radius: 9999px;
+  border-radius: var(--chakra-radii-full);
   /* Assigned fields set --pdfe-field-chip-bg to the recipient's -700 ink
      step so the small white text clears 4.5:1. */
   background: var(--pdfe-field-chip-bg, var(--pdfe-field-border-selected));
@@ -257,7 +257,7 @@
   height: 10px;
   background: var(--pdfe-handle-bg);
   border: 2px solid var(--pdfe-handle-border);
-  border-radius: 2px;
+  border-radius: var(--chakra-radii-xs);
   z-index: 102;
   transition:
     transform 100ms,

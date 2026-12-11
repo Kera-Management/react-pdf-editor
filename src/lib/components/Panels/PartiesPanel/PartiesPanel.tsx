@@ -87,7 +87,7 @@ const EmptyState: React.FC<{
     borderWidth="1px"
     borderStyle="dashed"
     borderColor="border.emphasized"
-    rounded="l3"
+    rounded="lg"
     color="fg.muted"
   >
     <LeadingIcon>{icon}</LeadingIcon>
@@ -314,7 +314,7 @@ export const PartiesPanel: React.FC<PartiesPanelProps> = ({
         ) : (
           <Alert.Root status="error" size="sm" role="alert">
             <Alert.Indicator>
-              <WarningCircleIcon weight="bold" />
+              <WarningCircleIcon />
             </Alert.Indicator>
             <Alert.Title>At least one person needs to sign.</Alert.Title>
           </Alert.Root>
@@ -359,7 +359,7 @@ export const PartiesPanel: React.FC<PartiesPanelProps> = ({
           onAnimationEnd={handleAssignBannerAnimationEnd}
         >
           <Alert.Indicator>
-            <InfoIcon weight="bold" />
+            <InfoIcon />
           </Alert.Indicator>
           <Alert.Content>
             <Alert.Title>Who fills "{visibleAssign.fieldLabel}"?</Alert.Title>
@@ -417,7 +417,7 @@ export const PartiesPanel: React.FC<PartiesPanelProps> = ({
                     borderStyle={isJoinTarget ? "dashed" : "solid"}
                     borderColor={isJoinTarget ? "border.emphasized" : "border"}
                     bg={boxed ? "bg.muted" : undefined}
-                    rounded="l3"
+                    rounded="lg"
                     p={boxed ? 2 : 0}
                     data-testid={"step-group-" + groupIndex}
                     data-join-target={isJoinTarget ? "" : undefined}

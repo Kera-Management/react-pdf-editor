@@ -53,7 +53,7 @@ export const RequiredMark: React.FC = () => (
 /** Printed guides that sat under the widget ("dd/mm/yyyy"). Source text. */
 const Hint: React.FC<{ runs?: TextRun[]; id?: string }> = ({ runs, id }) =>
   runs && runs.length > 0 ? (
-    <Text id={id} fontSize="14px" lineHeight="20px" color="fg.muted">
+    <Text id={id} textStyle="sm" color="fg.muted">
       <Runs runs={runs} />
     </Text>
   ) : null;
@@ -98,18 +98,18 @@ const ReadOnlyValue: React.FC<{
         minH={CONTROL_MIN_HEIGHT}
         px="3"
         py="2.5"
-        rounded="md"
+        rounded="lg"
         bg="bg.muted"
         color={empty ? "fg.muted" : "fg"}
         fontSize={CONTROL_FONT_SIZE}
-        lineHeight="24px"
+        lineHeight="6"
         whiteSpace="pre-wrap"
         wordBreak="break-word"
       >
         {empty ? emptyText : display}
       </Box>
       {note && (
-        <Text fontSize="14px" lineHeight="20px" color="fg.muted">
+        <Text textStyle="sm" color="fg.muted">
           {note}
         </Text>
       )}
@@ -125,7 +125,7 @@ const SignatureSwatch: React.FC<{ src: string; alt: string }> = ({
 }) => (
   <Box
     bg="var(--pdfe-page-bg)"
-    rounded="md"
+    rounded="lg"
     borderWidth="1px"
     borderColor="border"
     p="2"
@@ -188,7 +188,7 @@ const EditableControl: React.FC<ControlProps> = ({
         {signed && <SignatureSwatch src={control.value} alt="Your signature" />}
         <Button
           type="button"
-          variant="outline"
+          variant="subtle"
           size="lg"
           w={signed ? undefined : "full"}
           minH={CONTROL_MIN_HEIGHT}
@@ -350,8 +350,7 @@ export const FieldControl: React.FC<FieldControlProps> = ({
     label !== null ? (
       <Text
         id={labelId}
-        fontSize="14px"
-        lineHeight="20px"
+        textStyle="sm"
         fontWeight="medium"
         color="fg.muted"
       >
@@ -467,8 +466,7 @@ export const ChoiceRow: React.FC<ChoiceRowProps> = ({
       {group && (
         <Stack gap="0.5" data-mf-choice-group={group.id}>
           <Text
-            fontSize="14px"
-            lineHeight="20px"
+            textStyle="sm"
             fontWeight="medium"
             color="fg.muted"
           >
@@ -476,7 +474,7 @@ export const ChoiceRow: React.FC<ChoiceRowProps> = ({
             {group.required && !control.gated && <RequiredMark />}
           </Text>
           {group.help && (
-            <Text fontSize="14px" lineHeight="20px" color="fg.muted">
+            <Text textStyle="sm" color="fg.muted">
               {group.help}
             </Text>
           )}
@@ -489,7 +487,7 @@ export const ChoiceRow: React.FC<ChoiceRowProps> = ({
         minH={CONTROL_MIN_HEIGHT}
         cursor={readOnly ? "default" : "pointer"}
         fontSize={CONTROL_FONT_SIZE}
-        lineHeight="24px"
+        lineHeight="6"
       >
         <chakra.input
           {...dataAttributes(control)}
@@ -517,7 +515,7 @@ export const ChoiceRow: React.FC<ChoiceRowProps> = ({
       </Flex>
       {hint && hint.length > 0 && <Box ps="8">{hintNode}</Box>}
       {(control.gatedLabel || control.note) && (
-        <Text fontSize="14px" lineHeight="20px" color="fg.muted" ps="8">
+        <Text textStyle="sm" color="fg.muted" ps="8">
           {control.gatedLabel || control.note}
         </Text>
       )}

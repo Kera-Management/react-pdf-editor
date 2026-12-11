@@ -9,9 +9,6 @@ const bannerProps = {
   mt: 3,
   w: "auto",
   flexShrink: 0,
-  // Above the canvas grid pseudo-element.
-  position: "relative" as const,
-  zIndex: 1,
   bg: "bg.muted",
 };
 
@@ -25,7 +22,7 @@ export const FallbackNotice: React.FC<{ onDismiss: () => void }> = ({
 }) => (
   <Alert.Root {...bannerProps} role="status" data-part="mobile-view-fallback">
     <Alert.Indicator>
-      <InfoIcon weight="bold" />
+      <InfoIcon />
     </Alert.Indicator>
     <Alert.Content>
       <Alert.Description>
@@ -51,7 +48,7 @@ export const MobileViewHint: React.FC<{ onDismiss: () => void }> = ({
 }) => (
   <Alert.Root {...bannerProps} role="status" data-part="mobile-view-hint">
     <Alert.Indicator>
-      <InfoIcon weight="bold" />
+      <InfoIcon />
     </Alert.Indicator>
     <Alert.Content>
       <Alert.Description>
@@ -62,7 +59,7 @@ export const MobileViewHint: React.FC<{ onDismiss: () => void }> = ({
     <Button
       type="button"
       size="xs"
-      variant="outline"
+      variant="subtle"
       alignSelf="center"
       onClick={onDismiss}
     >

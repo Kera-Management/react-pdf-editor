@@ -133,7 +133,7 @@ export const FieldActionBar: React.FC<FieldActionBarProps> = ({
     <SimpleGrid columns={4} gap={2}>
       <BarAction
         label="Required"
-        icon={<AsteriskIcon weight="bold" />}
+        icon={<AsteriskIcon />}
         pressed={isRequired}
         onClick={onToggleRequired}
       />
@@ -157,7 +157,7 @@ export const FieldActionBar: React.FC<FieldActionBarProps> = ({
     {onRemember && (
       <Button
         type="button"
-        variant="outline"
+        variant="subtle"
         w="full"
         mt={2}
         disabled={rememberDisabled || !!rememberFeedback}

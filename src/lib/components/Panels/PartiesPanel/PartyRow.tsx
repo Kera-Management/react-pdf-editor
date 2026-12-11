@@ -116,7 +116,7 @@ export const PartyRow: React.FC<PartyRowProps> = ({
       borderColor={showDropTarget ? "border.emphasized" : "border"}
       bg={isDragging ? "bg.muted" : showDropTarget ? "bg.subtle" : "bg.panel"}
       opacity={isDragging ? 0.6 : 1}
-      rounded="l3"
+      rounded="lg"
       px={draggable ? 1 : 3}
       focusVisibleRing="outside"
     >
@@ -138,7 +138,7 @@ export const PartyRow: React.FC<PartyRowProps> = ({
             data-drag-handle={id}
             onPointerDown={onPointerDown}
           >
-            <DotsSixVerticalIcon weight="bold" />
+            <DotsSixVerticalIcon />
           </IconButton>
         )}
 
@@ -207,7 +207,7 @@ export const PartyRow: React.FC<PartyRowProps> = ({
               <Button
                 type="button"
                 size="xs"
-                variant="outline"
+                variant="subtle"
                 w="full"
                 h="auto"
                 minH="7"
@@ -223,7 +223,7 @@ export const PartyRow: React.FC<PartyRowProps> = ({
                 onPointerDown={stopPropagation}
               >
                 <LeadingIcon>
-                  <ArrowsDownUpIcon weight="bold" />
+                  <ArrowsDownUpIcon />
                 </LeadingIcon>
                 {groupToggleLabel}
               </Button>

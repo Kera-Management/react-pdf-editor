@@ -22,11 +22,10 @@ import { Runs } from "./Runs";
 
 /** Body copy: 16px/24px `fg` (spec §8.2). Small print and furniture: 14px
  * `fg.muted`, never smaller. */
-const bodyText = { fontSize: "16px", lineHeight: "24px", color: "fg" };
-const smallText = { fontSize: "14px", lineHeight: "20px", color: "fg.muted" };
+const bodyText = { textStyle: "md", color: "fg" };
+const smallText = { textStyle: "sm", color: "fg.muted" };
 const labelText = {
-  fontSize: "14px",
-  lineHeight: "20px",
+  textStyle: "sm",
   fontWeight: "medium",
   color: "fg.muted",
 };
@@ -189,9 +188,9 @@ const RadioGroup: React.FC<{ block: RadioGroupBlock }> = ({ block }) => {
 };
 
 const headingProps = {
-  1: { as: "h2", fontSize: "20px", lineHeight: "28px" },
-  2: { as: "h3", fontSize: "16px", lineHeight: "24px" },
-  3: { as: "h4", fontSize: "16px", lineHeight: "24px" },
+  1: { as: "h2", textStyle: "xl" },
+  2: { as: "h3", textStyle: "md" },
+  3: { as: "h4", textStyle: "md" },
 } as const;
 
 /** Block content, without the block's own wrapper attributes. */
@@ -276,7 +275,7 @@ const BlockBody: React.FC<{ block: MobileBlock }> = ({ block }) => {
         <Stack
           gap="2"
           p="3"
-          rounded="md"
+          rounded="lg"
           borderWidth="1px"
           borderColor="border"
           bg="bg.muted"
@@ -286,7 +285,7 @@ const BlockBody: React.FC<{ block: MobileBlock }> = ({ block }) => {
             <Button
               type="button"
               size="sm"
-              variant="outline"
+              variant="subtle"
               alignSelf="flex-start"
               onClick={() => onShowOriginal(block.origin)}
             >

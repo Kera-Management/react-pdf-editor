@@ -216,7 +216,7 @@ const ModeMenu: React.FC<ModeMenuProps> = ({
       <Button
         type="button"
         size="sm"
-        variant="outline"
+        variant="surface"
         flexShrink={0}
         data-pdfe-tour="mode-menu"
       >
@@ -246,7 +246,7 @@ const ModeMenu: React.FC<ModeMenuProps> = ({
             mb="2"
           >
             <Alert.Indicator>
-              <WarningIcon weight="bold" />
+              <WarningIcon />
             </Alert.Indicator>
             <Alert.Content gap="2">
               <Alert.Description>
@@ -266,7 +266,7 @@ const ModeMenu: React.FC<ModeMenuProps> = ({
                 w="auto"
                 px="3"
                 py="1"
-                rounded="l2"
+                rounded="sm"
                 borderWidth="1px"
                 borderColor="border.emphasized"
                 bg="bg.panel"
@@ -295,7 +295,7 @@ const ModeMenu: React.FC<ModeMenuProps> = ({
             <Menu.RadioItem
               key={m}
               value={m}
-              rounded="l2"
+              rounded="sm"
               borderWidth="1px"
               borderColor="border"
               px="3"
@@ -346,7 +346,7 @@ const OverflowMenu: React.FC<{ items: OverflowItem[] }> = ({ items }) => {
             rounded="full"
             flexShrink={0}
           >
-            <DotsThreeVerticalIcon weight="bold" />
+            <DotsThreeVerticalIcon />
           </IconButton>
         </Menu.Trigger>
       </Tooltip>
@@ -565,7 +565,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
     <Button
       type="button"
       size="sm"
-      variant="outline"
+      variant="subtle"
       flexShrink={mobile ? 1 : 0}
       minW={0}
       maxW={mobile ? "32vw" : undefined}
@@ -609,7 +609,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
     <Button
       type="button"
       size="sm"
-      variant="outline"
+      variant="surface"
       flexShrink={0}
       onClick={onOpenProgress}
       data-pdfe-tour="progress"
@@ -771,7 +771,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           <Button
             type="button"
             size="sm"
-            variant="outline"
+            variant="subtle"
             flexShrink={0}
             onClick={onDownload}
             loading={isDownloading}

@@ -48,12 +48,12 @@ export const ReviewBar: React.FC<ReviewBarProps> = ({
       <Text ref={headingRef} tabIndex={-1} fontWeight="semibold" outline="none">
         Review the original document
       </Text>
-      <Text fontSize="14px" color="fg.muted" mt="1" mb="3">
+      <Text textStyle="sm" color="fg.muted" mt="1" mb="3">
         Check your entries before you finish. This is the version that will be
         signed.
       </Text>
       <HStack gap="2" justify="flex-end">
-        <Button type="button" variant="outline" size="md" onClick={onBack}>
+        <Button type="button" variant="subtle" size="md" onClick={onBack}>
           Back to edit
         </Button>
         <Button

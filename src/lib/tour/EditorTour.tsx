@@ -190,7 +190,7 @@ export const EditorTour: React.FC<EditorTourProps> = ({
                 color="fg"
                 borderWidth="1px"
                 borderColor="border"
-                rounded="l3"
+                rounded="lg"
                 shadow="lg"
                 p="4"
                 w={isIntro ? "sm" : "xs"}
@@ -257,7 +257,7 @@ export const EditorTour: React.FC<EditorTourProps> = ({
                         asChild
                         action={{ label: "Back", action: "prev" }}
                       >
-                        <Button size="xs" variant="outline">
+                        <Button size="xs" variant="subtle">
                           Back
                         </Button>
                       </Tour.ActionTrigger>

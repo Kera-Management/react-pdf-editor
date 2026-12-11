@@ -26,9 +26,10 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
       type="button"
       onClick={onClick}
       rounded="full"
-      colorPalette="gray"
       bg="bg.inverted"
       color="fg.inverted"
+      _hover={{ bg: "bg.inverted/90" }}
+      _active={{ bg: "bg.inverted/80" }}
       size="lg"
       h="11"
       px={8}
@@ -36,7 +37,7 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
       data-pdfe-tour="add-field"
     >
       <Icon asChild boxSize="4">
-        <PlusIcon weight="bold" />
+        <PlusIcon />
       </Icon>
       Add field
     </Button>
@@ -55,7 +56,7 @@ export const AddFieldList: React.FC<AddFieldListProps> = ({ onSelect }) => (
       <Button
         key={action.id}
         type="button"
-        variant="outline"
+        variant="ghost"
         size="lg"
         w="full"
         px={3}

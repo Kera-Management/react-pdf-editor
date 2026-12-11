@@ -131,7 +131,7 @@ export const FieldPalette: React.FC<FieldPaletteProps> = ({
               ps="2"
               pe="2"
               gap={3}
-              rounded="l2"
+              rounded="sm"
               borderWidth="1px"
               borderColor={isActive ? "border.emphasized" : "border"}
               color="fg"
@@ -163,7 +163,7 @@ export const FieldPalette: React.FC<FieldPaletteProps> = ({
                 <Center
                   boxSize="8"
                   flexShrink={0}
-                  rounded="md"
+                  rounded="lg"
                   bg="bg.muted"
                   color="fg"
                 >
@@ -177,7 +177,7 @@ export const FieldPalette: React.FC<FieldPaletteProps> = ({
                 boxSize="4"
                 color="fg.muted"
               >
-                <DotsSixVerticalIcon weight="bold" />
+                <DotsSixVerticalIcon />
               </Icon>
             </Box>
           );

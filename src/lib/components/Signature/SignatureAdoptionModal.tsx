@@ -87,7 +87,7 @@ export const SignatureAdoptionModal: React.FC<SignatureAdoptionModalProps> = ({
   const footer =
     view === "saved" && savedSignature ? (
       <>
-        <Button type="button" variant="outline" onClick={handleRedo}>
+        <Button type="button" variant="subtle" onClick={handleRedo}>
           Draw a new one
         </Button>
         <Button type="button" onClick={handleUseSaved}>
@@ -96,7 +96,7 @@ export const SignatureAdoptionModal: React.FC<SignatureAdoptionModalProps> = ({
       </>
     ) : (
       <>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="subtle" onClick={onClose}>
           Cancel
         </Button>
         <Button
