@@ -266,7 +266,13 @@ const buildTypeOfRawField = (field: PDFFormRawField): BuildModeFieldType =>
 const FIELD_FLASH_MS = 1200;
 
 /** Index of 100% in `zoomLevels`. */
-const DEFAULT_ZOOM_INDEX = 4;
+const DEFAULT_ZOOM_INDEX = 7;
+
+/** Index of 125% in `zoomLevels`: the zoom before the first fit to width. */
+const INITIAL_ZOOM_INDEX = 9;
+
+/** Selects narrower than this (px) drop the arrow: it would cover the value. */
+const NARROW_SELECT_PX = 40;
 
 /** Default size (PDF points) of a newly placed field, per type. */
 const DEFAULT_FIELD_DIMENSIONS: Record<
@@ -318,7 +324,8 @@ const fitZoomIndex = (availableWidth: number, maxPageWidth: number) => {
 };
 
 const zoomLevels = [
-  0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0,
+  // Under 67%: a phone, where a Letter page would otherwise be cut off.
+  0.5, 0.55, 0.6, 0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0,
 ];
 
 /** Build-mode selection (A6): the primary field plus every selected id. */
@@ -778,7 +785,7 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
       saveLabelProp ?? (mode === "defaults" ? "Save defaults" : undefined);
     const divRef = useRef<HTMLDivElement>(null);
     const [maxPageWidth, setMaxPageWidth] = useState(0);
-    const [zoomLevel, setZoomLevel] = useState(6);
+    const [zoomLevel, setZoomLevel] = useState(INITIAL_ZOOM_INDEX);
     const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy>();
     const [docReady, setDocReady] = useState(false);
     const [pages, setPages] = useState<PDFPageAndFormFields[]>();
@@ -5870,6 +5877,15 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                       <div
                         id={"page_div_container_" + page.proxy.pageNumber}
                         className={styles.pageContainer}
+                        // Read by the overlay styles (PDFEditor.module.css).
+                        style={
+                          {
+                            "--pdfe-field-scale": Math.min(
+                              1,
+                              zoomLevels[zoomLevel]
+                            ),
+                          } as React.CSSProperties
+                        }
                         onDragOver={
                           mode === "build" ? handleDragOver : undefined
                         }
@@ -5939,6 +5955,10 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                                   data-complete={control.complete}
                                   value={control.value}
                                   className={styles.pdfSelect}
+                                  data-narrow={
+                                    style.width !== undefined &&
+                                    Number(style.width) < NARROW_SELECT_PX
+                                  }
                                   style={style}
                                   disabled={locked}
                                   onChange={(e) => {

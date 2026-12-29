@@ -226,8 +226,8 @@ describe("B7/C4: fit to width", () => {
 
   it("a narrow container picks the largest step that fits, never 125%", async () => {
     mockScrollerWidth(360);
-    // US Letter: 612pt wide. 360 / 612 = 0.59 -> below the smallest step,
-    // so the smallest step (67%), not the old `|| 6` fallback (125%).
+    // US Letter: 612pt wide. 360 / 612 = 0.59 -> 55%, so the whole page
+    // shows, not the old `|| 6` fallback (125%).
     useDoc(
       makeFakeDoc([makeFakePage(1, 612, 792)], { tenant_name: [TEXT_FIELD] })
     );
@@ -235,8 +235,52 @@ describe("B7/C4: fit to width", () => {
       <PDFEditor src="fake://doc.pdf" mode="edit" />
     );
     await waitFor(() =>
-      expect(canvasWidth(container)).toBeCloseTo(612 * 0.67, 1)
+      expect(canvasWidth(container)).toBeCloseTo(612 * 0.55, 1)
     );
+  });
+
+  it("shrinks field text with a phone-sized page and drops the arrow from a narrow select", async () => {
+    mockScrollerWidth(360);
+    // A condition code box on BC's RTB-27: 42pt wide, 23px at 55%.
+    const code = {
+      ...TEXT_FIELD,
+      id: "code",
+      name: "code",
+      type: "combobox" as const,
+      rect: [500, 700, 542, 715],
+      items: [{ exportValue: "F", displayValue: "F" }],
+      value: "F",
+    };
+    const wide = { ...code, id: "wide", name: "wide", rect: [10, 10, 210, 30] };
+    useDoc(
+      makeFakeDoc([makeFakePage(1, 612, 792)], { code: [code], wide: [wide] })
+    );
+    const { container } = renderWithChakra(
+      <PDFEditor src="fake://doc.pdf" mode="edit" />
+    );
+    const select = (id: string) =>
+      container.querySelector(`select[data-field-id="${id}"]`);
+    await waitFor(() =>
+      expect(select("code")).toHaveAttribute("data-narrow", "true")
+    );
+    expect(select("wide")).toHaveAttribute("data-narrow", "false");
+    const page = container.querySelector<HTMLElement>("#page_div_container_1");
+    expect(page?.style.getPropertyValue("--pdfe-field-scale")).toBe("0.55");
+  });
+
+  it("keeps field text at its normal size above 100%", async () => {
+    mockScrollerWidth(1000);
+    useDoc(
+      makeFakeDoc([makeFakePage(1, 612, 792)], { tenant_name: [TEXT_FIELD] })
+    );
+    const { container } = renderWithChakra(
+      <PDFEditor src="fake://doc.pdf" mode="edit" />
+    );
+    await waitFor(() =>
+      expect(canvasWidth(container)).toBeCloseTo(612 * 1.5, 1)
+    );
+    const page = container.querySelector<HTMLElement>("#page_div_container_1");
+    expect(page?.style.getPropertyValue("--pdfe-field-scale")).toBe("1");
   });
 
   it("rounds down to the step that fits rather than to the closest one", async () => {

@@ -637,6 +637,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         as="header"
         align="center"
         justify="space-between"
+        // A second row when the buttons don't fit, never one over another.
+        wrap="wrap"
         gap={2}
         px={3}
         py={2}
@@ -645,7 +647,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         borderColor="border"
         data-layout={layout}
       >
-        <HStack gap={2} minW={0} flexShrink={1}>
+        <HStack gap={2} minW={0} flexShrink={0}>
           {progressButton}
           {showModeSelector && (
             <ModeMenu
@@ -660,7 +662,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           )}
           {modeLabel}
         </HStack>
-        <HStack gap={2} minW={0} justify="flex-end">
+        <HStack gap={2} minW={0} justify="flex-end" ml="auto">
           {declineButton}
           {saveButton}
           {liveRegion}

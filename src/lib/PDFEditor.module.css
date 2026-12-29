@@ -128,9 +128,12 @@
   background: var(--pdfe-field-bg);
   border: 1px solid var(--pdfe-field-border);
   border-radius: 2px;
-  padding: 2px 4px;
-  font-size: 12px;
+  /* Below 100% the text and padding shrink with the page, so a value keeps
+     fitting its box. Fixed sizes hid every short value on a phone. */
+  padding: calc(2px * var(--pdfe-field-scale, 1)) calc(4px * var(--pdfe-field-scale, 1));
+  font-size: calc(12px * var(--pdfe-field-scale, 1));
   font-family: inherit;
+  letter-spacing: normal;
   color: var(--pdfe-field-fg);
   transition:
     border-color 100ms,
@@ -218,7 +221,17 @@
     calc(100% - 6px) 50%;
   background-size: 4px 4px, 4px 4px;
   background-repeat: no-repeat;
-  padding-right: 20px;
+  /* The browser centres the value itself. Block padding or a tall line would
+     clip it in a table row's short box. */
+  padding-block: 0;
+  line-height: 1;
+  padding-right: calc(20px * var(--pdfe-field-scale, 1));
+}
+
+/* No arrow where it would cover the value. */
+.pdfSelect[data-narrow="true"] {
+  background-image: none;
+  padding-inline: calc(2px * var(--pdfe-field-scale, 1));
 }
 
 /* "Assigned to X" chip on a gated overlay (B6, edit mode). Positioned in
@@ -240,12 +253,12 @@
 
 .gatedChip {
   max-width: 100%;
-  padding: 0 6px;
+  padding: 0 calc(6px * var(--pdfe-field-scale, 1));
   border-radius: 9999px;
   background: var(--pdfe-gated-chip-bg);
   color: var(--pdfe-gated-chip-fg);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--pdfe-field-scale, 1));
+  line-height: calc(16px * var(--pdfe-field-scale, 1));
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -335,7 +348,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: calc(11px * var(--pdfe-field-scale, 1));
   font-weight: 500;
   color: var(--pdfe-signature-prompt-fg);
   white-space: nowrap;
@@ -350,7 +363,7 @@
   bottom: 1px;
   left: 50%;
   transform: translateX(-50%);
-  height: max(100%, 40px);
+  height: max(100%, calc(40px * var(--pdfe-field-scale, 1)));
   max-width: 100%;
   object-fit: contain;
   object-position: bottom center;
@@ -358,7 +371,8 @@
 }
 
 /* ==========================================================================
-   Mobile (< 640px): larger touch targets for overlay inputs
+   Mobile (< 640px). The overlays keep the size of the form's own boxes: a
+   taller box covers the row next to it on a dense form.
    ========================================================================== */
 
 @media (max-width: 639.98px) {
@@ -368,16 +382,5 @@
 
   .documentContainer > [data-part="mobile-friendly-view"] {
     margin: calc(-1 * var(--chakra-spacing-4, 1rem));
-  }
-
-  .pdfInput,
-  .pdfSelect {
-    min-height: 32px;
-    font-size: 14px;
-  }
-
-  .pdfInput[type="checkbox"] {
-    width: 24px;
-    height: 24px;
   }
 }
