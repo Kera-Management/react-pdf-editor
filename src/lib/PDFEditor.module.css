@@ -188,9 +188,8 @@
 }
 
 /* Textarea */
-.pdfInput[data-type="multiline"] {
+textarea.pdfInput {
   resize: none;
-  overflow: hidden;
 }
 
 /* Checkbox */
@@ -204,6 +203,38 @@
 
 .pdfInput[type="radio"] {
   accent-color: var(--pdfe-selection);
+}
+
+/* The page is always white, so its boxes stay light in dark mode. */
+.pdfInput[type="checkbox"],
+.pdfInput[type="radio"] {
+  color-scheme: light;
+}
+
+/* A locked box: browsers draw its mark pale grey on grey. Draw it dark on
+   white instead, like the printed form. */
+.pdfInput[type="checkbox"]:disabled,
+.pdfInput[type="radio"]:disabled {
+  appearance: none;
+  background: var(--pdfe-field-bg);
+  opacity: 1;
+}
+
+.pdfInput[type="radio"]:disabled {
+  border-radius: 50%;
+}
+
+.pdfInput[type="checkbox"]:disabled:checked::before {
+  content: "";
+  position: absolute;
+  inset: 8% 32% 24%;
+  border: solid var(--pdfe-field-fg);
+  border-width: 0 max(1.5px, 0.12em) max(1.5px, 0.12em) 0;
+  transform: rotate(45deg);
+}
+
+.pdfInput[type="radio"]:disabled:checked {
+  background-image: radial-gradient(circle, var(--pdfe-field-fg) 45%, transparent 50%);
 }
 
 /* Select/Dropdown: token-coloured chevron drawn with two gradients (no
@@ -241,6 +272,7 @@
 
 .pdfInput[data-scaled="true"] {
   padding-block: 0;
+  line-height: 1.2;
 }
 
 /* "Assigned to X" chip on a gated overlay (B6, edit mode). Positioned in

@@ -247,7 +247,7 @@ describe("B7/C4: fit to width", () => {
       id: "code",
       name: "code",
       type: "combobox" as const,
-      rect: [500, 700, 542, 715],
+      rect: [500, 700, 542, 724],
       items: [{ exportValue: "F", displayValue: "F" }],
       value: "F",
     };
@@ -278,6 +278,33 @@ describe("B7/C4: fit to width", () => {
     }
     expect(field("code")).toHaveAttribute("data-narrow", "false");
     expect(field("thin")).toHaveAttribute("data-narrow", "true");
+  });
+
+  it("shrinks text that wouldn't fit a short box, and leaves a tall one alone", async () => {
+    mockScrollerWidth(1000);
+    const name = {
+      ...TEXT_FIELD,
+      id: "name",
+      name: "name",
+      multiline: true,
+      rect: [10, 10, 110, 20],
+      value: "Rahman",
+    };
+    const tall = { ...name, id: "tall", name: "tall", rect: [10, 40, 110, 90] };
+    useDoc(
+      makeFakeDoc([makeFakePage(1, 612, 792)], { name: [name], tall: [tall] })
+    );
+    const { container } = renderWithChakra(
+      <PDFEditor src="fake://doc.pdf" mode="edit" />
+    );
+    await waitFor(() =>
+      expect(canvasWidth(container)).toBeCloseTo(612 * 1.5, 1)
+    );
+    const field = (id: string) =>
+      container.querySelector<HTMLElement>(`[data-field-id="${id}"]`)!;
+    // The 10pt box is 15px tall at 150%, and a line needs 21px at 16px text.
+    expect(field("name").style.transform).toBe(`scale(${15 / 21})`);
+    expect(field("tall").style.transform).toBe("");
   });
 
   it("draws fields at their real size above 100% on a wide screen", async () => {
