@@ -239,9 +239,9 @@ describe("B7/C4: fit to width", () => {
     );
   });
 
-  it("shrinks field text with a phone-sized page and drops the arrow from a narrow select", async () => {
+  it("scales a field's text with a phone-sized page, and its box still fits the form", async () => {
     mockScrollerWidth(360);
-    // A condition code box on BC's RTB-27: 42pt wide, 23px at 55%.
+    // A condition code box on BC's RTB-27, and a very narrow one.
     const code = {
       ...TEXT_FIELD,
       id: "code",
@@ -251,24 +251,36 @@ describe("B7/C4: fit to width", () => {
       items: [{ exportValue: "F", displayValue: "F" }],
       value: "F",
     };
-    const wide = { ...code, id: "wide", name: "wide", rect: [10, 10, 210, 30] };
+    const thin = { ...code, id: "thin", name: "thin", rect: [10, 10, 30, 25] };
     useDoc(
-      makeFakeDoc([makeFakePage(1, 612, 792)], { code: [code], wide: [wide] })
+      makeFakeDoc([makeFakePage(1, 612, 792)], {
+        code: [code],
+        thin: [thin],
+        tenant_name: [TEXT_FIELD],
+      })
     );
     const { container } = renderWithChakra(
       <PDFEditor src="fake://doc.pdf" mode="edit" />
     );
-    const select = (id: string) =>
-      container.querySelector(`select[data-field-id="${id}"]`);
+    const field = (id: string) =>
+      container.querySelector<HTMLElement>(`[data-field-id="${id}"]`)!;
+    // 55% zoom: 12px text at 100% is 16px x 0.4125.
     await waitFor(() =>
-      expect(select("code")).toHaveAttribute("data-narrow", "true")
+      expect(field("code").style.transform).toBe(`scale(${0.55 * 0.75})`)
     );
-    expect(select("wide")).toHaveAttribute("data-narrow", "false");
-    const page = container.querySelector<HTMLElement>("#page_div_container_1");
-    expect(page?.style.getPropertyValue("--pdfe-field-scale")).toBe("0.55");
+    for (const [id, width] of [["code", 42], ["field_1", 100]] as const) {
+      const el = field(id);
+      expect(el).toHaveAttribute("data-scaled", "true");
+      expect(parseFloat(el.style.width) * 0.55 * 0.75).toBeCloseTo(
+        width * 0.55,
+        2
+      );
+    }
+    expect(field("code")).toHaveAttribute("data-narrow", "false");
+    expect(field("thin")).toHaveAttribute("data-narrow", "true");
   });
 
-  it("keeps field text at its normal size above 100%", async () => {
+  it("draws fields at their real size above 100% on a wide screen", async () => {
     mockScrollerWidth(1000);
     useDoc(
       makeFakeDoc([makeFakePage(1, 612, 792)], { tenant_name: [TEXT_FIELD] })
@@ -279,8 +291,9 @@ describe("B7/C4: fit to width", () => {
     await waitFor(() =>
       expect(canvasWidth(container)).toBeCloseTo(612 * 1.5, 1)
     );
-    const page = container.querySelector<HTMLElement>("#page_div_container_1");
-    expect(page?.style.getPropertyValue("--pdfe-field-scale")).toBe("1");
+    const el = container.querySelector<HTMLElement>('[data-field-id="field_1"]')!;
+    expect(el.style.transform).toBe("");
+    expect(parseFloat(el.style.width)).toBeCloseTo(150, 2);
   });
 
   it("rounds down to the step that fits rather than to the closest one", async () => {

@@ -128,10 +128,8 @@
   background: var(--pdfe-field-bg);
   border: 1px solid var(--pdfe-field-border);
   border-radius: 2px;
-  /* Below 100% the text and padding shrink with the page, so a value keeps
-     fitting its box. Fixed sizes hid every short value on a phone. */
-  padding: calc(2px * var(--pdfe-field-scale, 1)) calc(4px * var(--pdfe-field-scale, 1));
-  font-size: calc(12px * var(--pdfe-field-scale, 1));
+  padding: 2px 4px;
+  font-size: 12px;
   font-family: inherit;
   letter-spacing: normal;
   color: var(--pdfe-field-fg);
@@ -225,13 +223,24 @@
      clip it in a table row's short box. */
   padding-block: 0;
   line-height: 1;
-  padding-right: calc(20px * var(--pdfe-field-scale, 1));
+  padding-right: 20px;
 }
 
 /* No arrow where it would cover the value. */
 .pdfSelect[data-narrow="true"] {
   background-image: none;
-  padding-inline: calc(2px * var(--pdfe-field-scale, 1));
+  padding-inline: 2px;
+}
+
+/* Laid out at 16px, then scaled with the page (`textOverlayStyle`). */
+.pdfInput[data-scaled="true"],
+.pdfSelect[data-scaled="true"] {
+  font-size: 16px;
+  transform-origin: 0 0;
+}
+
+.pdfInput[data-scaled="true"] {
+  padding-block: 0;
 }
 
 /* "Assigned to X" chip on a gated overlay (B6, edit mode). Positioned in
