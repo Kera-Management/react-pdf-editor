@@ -131,6 +131,7 @@
   padding: 2px 4px;
   font-size: 12px;
   font-family: inherit;
+  letter-spacing: normal;
   color: var(--pdfe-field-fg);
   transition:
     border-color 100ms,
@@ -218,7 +219,28 @@
     calc(100% - 6px) 50%;
   background-size: 4px 4px, 4px 4px;
   background-repeat: no-repeat;
+  /* The browser centres the value itself. Block padding or a tall line would
+     clip it in a table row's short box. */
+  padding-block: 0;
+  line-height: 1;
   padding-right: 20px;
+}
+
+/* No arrow where it would cover the value. */
+.pdfSelect[data-narrow="true"] {
+  background-image: none;
+  padding-inline: 2px;
+}
+
+/* Laid out at 16px, then scaled with the page (`textOverlayStyle`). */
+.pdfInput[data-scaled="true"],
+.pdfSelect[data-scaled="true"] {
+  font-size: 16px;
+  transform-origin: 0 0;
+}
+
+.pdfInput[data-scaled="true"] {
+  padding-block: 0;
 }
 
 /* "Assigned to X" chip on a gated overlay (B6, edit mode). Positioned in
@@ -240,12 +262,12 @@
 
 .gatedChip {
   max-width: 100%;
-  padding: 0 6px;
+  padding: 0 calc(6px * var(--pdfe-field-scale, 1));
   border-radius: 9999px;
   background: var(--pdfe-gated-chip-bg);
   color: var(--pdfe-gated-chip-fg);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--pdfe-field-scale, 1));
+  line-height: calc(16px * var(--pdfe-field-scale, 1));
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -335,7 +357,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: calc(11px * var(--pdfe-field-scale, 1));
   font-weight: 500;
   color: var(--pdfe-signature-prompt-fg);
   white-space: nowrap;
@@ -350,7 +372,7 @@
   bottom: 1px;
   left: 50%;
   transform: translateX(-50%);
-  height: max(100%, 40px);
+  height: max(100%, calc(40px * var(--pdfe-field-scale, 1)));
   max-width: 100%;
   object-fit: contain;
   object-position: bottom center;
@@ -358,7 +380,8 @@
 }
 
 /* ==========================================================================
-   Mobile (< 640px): larger touch targets for overlay inputs
+   Mobile (< 640px). The overlays keep the size of the form's own boxes: a
+   taller box covers the row next to it on a dense form.
    ========================================================================== */
 
 @media (max-width: 639.98px) {
@@ -368,16 +391,5 @@
 
   .documentContainer > [data-part="mobile-friendly-view"] {
     margin: calc(-1 * var(--chakra-spacing-4, 1rem));
-  }
-
-  .pdfInput,
-  .pdfSelect {
-    min-height: 32px;
-    font-size: 14px;
-  }
-
-  .pdfInput[type="checkbox"] {
-    width: 24px;
-    height: 24px;
   }
 }

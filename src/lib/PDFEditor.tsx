@@ -266,7 +266,33 @@ const buildTypeOfRawField = (field: PDFFormRawField): BuildModeFieldType =>
 const FIELD_FLASH_MS = 1200;
 
 /** Index of 100% in `zoomLevels`. */
-const DEFAULT_ZOOM_INDEX = 4;
+const DEFAULT_ZOOM_INDEX = 7;
+
+/**
+ * How much a text field or dropdown is scaled down after it is laid out at
+ * 16px, or null when it is drawn at its real size (12px text). On a phone or
+ * tablet, and below 100% zoom, the text follows the page, so a value keeps
+ * fitting its box. It is a transform because 16px is the size under which
+ * iOS zooms in on a focused field, and hosts enforce it with `!important`.
+ */
+const textOverlayScale = (scale: number, compact: boolean): number | null =>
+  compact || scale < 1 ? scale * (12 / 16) : null;
+
+/** Size and transform of a text overlay whose box on the page is w x h. */
+const textOverlayStyle = (w: number, h: number, textScale: number | null) =>
+  textScale === null
+    ? { width: w, height: h }
+    : {
+        width: w / textScale,
+        height: h / textScale,
+        transform: `scale(${textScale})`,
+      };
+
+/** Index of 125% in `zoomLevels`: the zoom before the first fit to width. */
+const INITIAL_ZOOM_INDEX = 9;
+
+/** Selects narrower than this (px) drop the arrow: it would cover the value. */
+const NARROW_SELECT_PX = 40;
 
 /** Default size (PDF points) of a newly placed field, per type. */
 const DEFAULT_FIELD_DIMENSIONS: Record<
@@ -318,7 +344,8 @@ const fitZoomIndex = (availableWidth: number, maxPageWidth: number) => {
 };
 
 const zoomLevels = [
-  0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0,
+  // Under 67%: a phone, where a Letter page would otherwise be cut off.
+  0.5, 0.55, 0.6, 0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0,
 ];
 
 /** Build-mode selection (A6): the primary field plus every selected id. */
@@ -778,7 +805,7 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
       saveLabelProp ?? (mode === "defaults" ? "Save defaults" : undefined);
     const divRef = useRef<HTMLDivElement>(null);
     const [maxPageWidth, setMaxPageWidth] = useState(0);
-    const [zoomLevel, setZoomLevel] = useState(6);
+    const [zoomLevel, setZoomLevel] = useState(INITIAL_ZOOM_INDEX);
     const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy>();
     const [docReady, setDocReady] = useState(false);
     const [pages, setPages] = useState<PDFPageAndFormFields[]>();
@@ -1072,6 +1099,9 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
 
     // New UI state
     const { isMobile, isTablet } = useResponsive();
+    // Read by renderPages, whose identity must not follow the layout.
+    const compactRef = useRef(false);
+    compactRef.current = isMobile || isTablet;
     const { togglePanel, isPanelOpen } = usePanelState();
 
     // MOBILE FRIENDLY VIEW (opt-in `mobileFriendlyView`, spec §5). The
@@ -2041,8 +2071,17 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                  * This convention is known as the Cartesian coordinate system.
                  */
                 el.style.top = viewport.height - rect[3] + "px";
-                el.style.width = rect[2] - rect[0] + "px";
-                el.style.height = rect[3] - rect[1] + "px";
+                const isText = el.matches(
+                  "select, textarea, input[type='text']"
+                );
+                const box = textOverlayStyle(
+                  rect[2] - rect[0],
+                  rect[3] - rect[1],
+                  isText ? textOverlayScale(scale, compactRef.current) : null
+                );
+                el.style.width = box.width + "px";
+                el.style.height = box.height + "px";
+                el.style.transform = box.transform ?? "";
               }
 
               // Enforce assignment in edit mode by disabling or hiding.
@@ -5870,6 +5909,15 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                       <div
                         id={"page_div_container_" + page.proxy.pageNumber}
                         className={styles.pageContainer}
+                        // Read by the overlay styles (PDFEditor.module.css).
+                        style={
+                          {
+                            "--pdfe-field-scale": Math.min(
+                              1,
+                              zoomLevels[zoomLevel]
+                            ),
+                          } as React.CSSProperties
+                        }
                         onDragOver={
                           mode === "build" ? handleDragOver : undefined
                         }
@@ -5899,6 +5947,18 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                               top: vp.height - rectScaled[3],
                               width: rectScaled[2] - rectScaled[0],
                               height: rectScaled[3] - rectScaled[1],
+                            };
+                            const textScale = textOverlayScale(
+                              scale,
+                              isMobile || isTablet
+                            );
+                            const textStyle: React.CSSProperties = {
+                              ...style,
+                              ...textOverlayStyle(
+                                rectScaled[2] - rectScaled[0],
+                                rectScaled[3] - rectScaled[1],
+                                textScale
+                              ),
                             };
                             // Defaults mode: the host's note on a locked
                             // field, shown by the label after the overlay.
@@ -5939,7 +5999,11 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                                   data-complete={control.complete}
                                   value={control.value}
                                   className={styles.pdfSelect}
-                                  style={style}
+                                  data-narrow={
+                                    Number(textStyle.width) < NARROW_SELECT_PX
+                                  }
+                                  data-scaled={textScale !== null}
+                                  style={textStyle}
                                   disabled={locked}
                                   onChange={(e) => {
                                     if (!locked) {
@@ -6089,7 +6153,8 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                                   data-field-id={field.id}
                                   data-complete={control.complete}
                                   className={styles.pdfInput}
-                                  style={style}
+                                  data-scaled={textScale !== null}
+                                style={textStyle}
                                   readOnly={locked}
                                   disabled={textDisabled}
                                   maxLength={maxLength}
@@ -6112,7 +6177,8 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                                 data-field-id={field.id}
                                 data-complete={control.complete}
                                 className={styles.pdfInput}
-                                style={style}
+                                data-scaled={textScale !== null}
+                                style={textStyle}
                                 readOnly={locked}
                                 disabled={textDisabled}
                                 maxLength={maxLength}

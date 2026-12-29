@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.3.1
+
+### Fixed
+
+- Values can be read on a phone when a document stays in its original
+  layout. On phones and tablets, and below 100% zoom, a field's text scales
+  with the page and its box keeps the size the form gives it. Before, fixed
+  padding hid a short value (a condition code in a table), and the 32px
+  minimum height covered the next row. Fields are laid out at 16px and
+  scaled down, so iOS doesn't zoom in on focus.
+- A dropdown too narrow for it has no arrow over its value.
+- Zoom steps of 50%, 55% and 60%, so a Letter page fits a phone's width.
+- The phone toolbar moves its buttons to a second row when they don't fit.
+  "I can't sign this" was drawn under the mode menu.
+
 ## 4.3.0
 
 ### Added

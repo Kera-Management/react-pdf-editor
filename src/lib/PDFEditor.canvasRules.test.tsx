@@ -226,8 +226,8 @@ describe("B7/C4: fit to width", () => {
 
   it("a narrow container picks the largest step that fits, never 125%", async () => {
     mockScrollerWidth(360);
-    // US Letter: 612pt wide. 360 / 612 = 0.59 -> below the smallest step,
-    // so the smallest step (67%), not the old `|| 6` fallback (125%).
+    // US Letter: 612pt wide. 360 / 612 = 0.59 -> 55%, so the whole page
+    // shows, not the old `|| 6` fallback (125%).
     useDoc(
       makeFakeDoc([makeFakePage(1, 612, 792)], { tenant_name: [TEXT_FIELD] })
     );
@@ -235,8 +235,65 @@ describe("B7/C4: fit to width", () => {
       <PDFEditor src="fake://doc.pdf" mode="edit" />
     );
     await waitFor(() =>
-      expect(canvasWidth(container)).toBeCloseTo(612 * 0.67, 1)
+      expect(canvasWidth(container)).toBeCloseTo(612 * 0.55, 1)
     );
+  });
+
+  it("scales a field's text with a phone-sized page, and its box still fits the form", async () => {
+    mockScrollerWidth(360);
+    // A condition code box on BC's RTB-27, and a very narrow one.
+    const code = {
+      ...TEXT_FIELD,
+      id: "code",
+      name: "code",
+      type: "combobox" as const,
+      rect: [500, 700, 542, 715],
+      items: [{ exportValue: "F", displayValue: "F" }],
+      value: "F",
+    };
+    const thin = { ...code, id: "thin", name: "thin", rect: [10, 10, 30, 25] };
+    useDoc(
+      makeFakeDoc([makeFakePage(1, 612, 792)], {
+        code: [code],
+        thin: [thin],
+        tenant_name: [TEXT_FIELD],
+      })
+    );
+    const { container } = renderWithChakra(
+      <PDFEditor src="fake://doc.pdf" mode="edit" />
+    );
+    const field = (id: string) =>
+      container.querySelector<HTMLElement>(`[data-field-id="${id}"]`)!;
+    // 55% zoom: 12px text at 100% is 16px x 0.4125.
+    await waitFor(() =>
+      expect(field("code").style.transform).toBe(`scale(${0.55 * 0.75})`)
+    );
+    for (const [id, width] of [["code", 42], ["field_1", 100]] as const) {
+      const el = field(id);
+      expect(el).toHaveAttribute("data-scaled", "true");
+      expect(parseFloat(el.style.width) * 0.55 * 0.75).toBeCloseTo(
+        width * 0.55,
+        2
+      );
+    }
+    expect(field("code")).toHaveAttribute("data-narrow", "false");
+    expect(field("thin")).toHaveAttribute("data-narrow", "true");
+  });
+
+  it("draws fields at their real size above 100% on a wide screen", async () => {
+    mockScrollerWidth(1000);
+    useDoc(
+      makeFakeDoc([makeFakePage(1, 612, 792)], { tenant_name: [TEXT_FIELD] })
+    );
+    const { container } = renderWithChakra(
+      <PDFEditor src="fake://doc.pdf" mode="edit" />
+    );
+    await waitFor(() =>
+      expect(canvasWidth(container)).toBeCloseTo(612 * 1.5, 1)
+    );
+    const el = container.querySelector<HTMLElement>('[data-field-id="field_1"]')!;
+    expect(el.style.transform).toBe("");
+    expect(parseFloat(el.style.width)).toBeCloseTo(150, 2);
   });
 
   it("rounds down to the step that fits rather than to the closest one", async () => {
