@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.3.2
+
+### Fixed
+
+- Text no longer loses its edge in a box too short for one line, such as the
+  tenant names on Ontario's Form 2229E. The text shrinks to fit.
+- Zooming in on a phone or tablet shows the rest of a value that is wider than
+  its box. The text used to grow with the box, so it stayed cut off.
+- Multiline fields have no resize handle over their text.
+- A locked checkbox or radio button shows a dark mark on white. Browsers drew
+  it pale grey, and in dark mode an empty box looked filled.
+
 ## 4.3.1
 
 ### Fixed

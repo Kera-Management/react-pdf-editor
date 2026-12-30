@@ -274,9 +274,24 @@ const DEFAULT_ZOOM_INDEX = 7;
  * tablet, and below 100% zoom, the text follows the page, so a value keeps
  * fitting its box. It is a transform because 16px is the size under which
  * iOS zooms in on a focused field, and hosts enforce it with `!important`.
+ *
+ * A box too short for one line (the names on Ontario's Form 2229E) gets
+ * smaller text, so the line isn't cut. At its real size only a multiline
+ * field needs that: its text starts at the top, where browsers centre the
+ * text of the others.
  */
-const textOverlayScale = (scale: number, compact: boolean): number | null =>
-  compact || scale < 1 ? scale * (12 / 16) : null;
+const textOverlayScale = (
+  height: number,
+  scale: number,
+  compact: boolean,
+  multiline: boolean
+): number | null => {
+  const follows = compact || scale < 1;
+  if (!follows && !(multiline && height < 26)) return null;
+  // Past 100% the text stops growing and the box doesn't, so zooming in shows
+  // the rest of a long value. 21px: one 16px line at 1.2, plus the borders.
+  return Math.min(Math.min(scale, 1) * (12 / 16), height / 21);
+};
 
 /** Size and transform of a text overlay whose box on the page is w x h. */
 const textOverlayStyle = (w: number, h: number, textScale: number | null) =>
@@ -2077,7 +2092,14 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                 const box = textOverlayStyle(
                   rect[2] - rect[0],
                   rect[3] - rect[1],
-                  isText ? textOverlayScale(scale, compactRef.current) : null
+                  isText
+                    ? textOverlayScale(
+                        rect[3] - rect[1],
+                        scale,
+                        compactRef.current,
+                        el.matches("textarea")
+                      )
+                    : null
                 );
                 el.style.width = box.width + "px";
                 el.style.height = box.height + "px";
@@ -5949,8 +5971,10 @@ export const PDFEditor = forwardRef<PDFEditorRef, PDFEditorProps>(
                               height: rectScaled[3] - rectScaled[1],
                             };
                             const textScale = textOverlayScale(
+                              rectScaled[3] - rectScaled[1],
                               scale,
-                              isMobile || isTablet
+                              isMobile || isTablet,
+                              field.type === "text" && !!field.multiline
                             );
                             const textStyle: React.CSSProperties = {
                               ...style,
