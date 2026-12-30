@@ -288,8 +288,9 @@ const textOverlayScale = (
 ): number | null => {
   const follows = compact || scale < 1;
   if (!follows && !(multiline && height < 26)) return null;
-  // 21px: one 16px line at 1.2, plus the borders.
-  return Math.min((follows ? scale : 1) * (12 / 16), height / 21);
+  // Past 100% the text stops growing and the box doesn't, so zooming in shows
+  // the rest of a long value. 21px: one 16px line at 1.2, plus the borders.
+  return Math.min(Math.min(scale, 1) * (12 / 16), height / 21);
 };
 
 /** Size and transform of a text overlay whose box on the page is w x h. */

@@ -307,6 +307,30 @@ describe("B7/C4: fit to width", () => {
     expect(field("tall").style.transform).toBe("");
   });
 
+  it("stops growing a phone's text at 100%, so zooming in shows more of a long value", async () => {
+    const width = window.innerWidth;
+    window.innerWidth = 390;
+    try {
+      mockScrollerWidth(1000);
+      useDoc(
+        makeFakeDoc([makeFakePage(1, 612, 792)], { tenant_name: [TEXT_FIELD] })
+      );
+      const { container } = renderWithChakra(
+        <PDFEditor src="fake://doc.pdf" mode="edit" />
+      );
+      await waitFor(() =>
+        expect(canvasWidth(container)).toBeCloseTo(612 * 1.5, 1)
+      );
+      const el = container.querySelector<HTMLElement>(
+        '[data-field-id="field_1"]'
+      )!;
+      expect(el.style.transform).toBe("scale(0.75)");
+      expect(parseFloat(el.style.width)).toBeCloseTo(150 / 0.75, 2);
+    } finally {
+      window.innerWidth = width;
+    }
+  });
+
   it("draws fields at their real size above 100% on a wide screen", async () => {
     mockScrollerWidth(1000);
     useDoc(
